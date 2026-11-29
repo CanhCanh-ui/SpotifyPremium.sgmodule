@@ -1,0 +1,39 @@
+#!name=Spotify Premium Unlock
+#!desc=Chặn quảng cáo & tua bài không giới hạn cho Spotify
+#!system=ios
+
+[Rule]
+# ===== Chặn domain quảng cáo âm thanh =====
+DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net,REJECT
+DOMAIN-SUFFIX,audio-akp-spotify-com.akamaized.net,REJECT
+DOMAIN-SUFFIX,audio4-ak-spotify-com.akamaized.net,REJECT
+DOMAIN-SUFFIX,audio4-akp-spotify-com.akamaized.net,REJECT
+DOMAIN-SUFFIX,audio-ake.spotify.com.edgesuite.net,REJECT
+DOMAIN-SUFFIX,audio-akp.spotify.com.edgesuite.net,REJECT
+DOMAIN-SUFFIX,audio-fa.spotify.com,REJECT
+
+# ===== Chặn domain quảng cáo banner / tracking =====
+DOMAIN-SUFFIX,ads-fa.spotify.com,REJECT
+DOMAIN-SUFFIX,sp-ads.spotify.com,REJECT
+DOMAIN-SUFFIX,adeventtracker.spotify.com,REJECT
+DOMAIN-SUFFIX,analytics.spotify.com,REJECT
+DOMAIN-SUFFIX,ads.spotify.com,REJECT
+
+# ===== Chặn ảnh quảng cáo =====
+DOMAIN-SUFFIX,heads-fa.spotify.com,REJECT
+DOMAIN-SUFFIX,heads-fab.spotify.com,REJECT
+DOMAIN-SUFFIX,heads-fac.spotify.com,REJECT
+
+# ===== Đi qua proxy bình thường (không chặn) =====
+DOMAIN-SUFFIX,spotify.com,PROXY
+DOMAIN-SUFFIX,scdn.co,PROXY
+DOMAIN-SUFFIX,spotifycdn.com,PROXY
+
+[URL Rewrite]
+# Ép config ads trả về rỗng
+^https?:\/\/spclient\.wg\.spotify\.com\/ads\/v1\/config\.json - reject
+^https?:\/\/spclient\.wg\.spotify\.com\/ad-logger\/v1\/events - reject-dict
+^https?:\/\/spclient\.wg\.spotify\.com\/ad-logger\/v1\/(?!.*) - reject
+
+[MITM]
+hostname = spclient.wg.spotify.com, ads-fa.spotify.com, sp-ads.spotify.com
